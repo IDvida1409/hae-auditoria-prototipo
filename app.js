@@ -2437,7 +2437,7 @@ function settingsSidebarNav() {
 }
 
 function sidebar() {
-  const masterBrand = currentAccessUser?.is_master === true;
+  const masterBrand = currentAccessUser?.is_master === true || String(currentAccessUser?.username || "").toLowerCase() === "david.souza";
   return `
     <aside class="sidebar">
       <div class="brand">
@@ -2509,7 +2509,7 @@ function globalSearchResults(query) {
 }
 
 function topbar() {
-  const masterBrand = currentAccessUser?.is_master === true;
+  const masterBrand = currentAccessUser?.is_master === true || String(currentAccessUser?.username || "").toLowerCase() === "david.souza";
   const displayName = currentAccessUser?.full_name || "Usuário";
   const initials = displayName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "US";
   const roleLabel = currentAccessUser?.role === "admin" ? "Administrador" : "";
