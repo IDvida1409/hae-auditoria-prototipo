@@ -2444,7 +2444,7 @@ function sidebar() {
         <div class="brand-logo-card">
           <img src="${masterBrand ? "assets/idvida-logo.png?v=master-shell-1" : "assets/einstein-logo-menu.png?v=einstein-menu-1"}" alt="" aria-hidden="true" />
         </div>
-        <div class="brand-title">${masterBrand ? "<span>IDVida</span>" : "<span>Hospital Einstein</span><span>Morumbi</span>"}</div>
+        <div class="brand-title">${masterBrand ? "" : "<span>Hospital Einstein</span><span>Morumbi</span>"}</div>
       </div>
       <nav class="nav-list" aria-label="Navegação principal">
         ${navItems
@@ -2523,7 +2523,7 @@ function topbar() {
       </div>
       <div class="unit-copy">
         <img class="hospital-mark" src="${masterBrand ? "assets/idvida-logo.png?v=master-shell-1" : "assets/einstein-logo-menu.png?v=fichario-shell-1"}" alt="" />
-        <span>${masterBrand ? "IDVida" : "Hospital Einstein · Unidade Morumbi"}</span>
+        <span>${masterBrand ? "" : "Hospital Einstein · Unidade Morumbi"}</span>
       </div>
       <label class="top-search">
         ${icons.search}
