@@ -7,7 +7,12 @@
   const defaultLogo = "assets/idvida-login-logo.png";
   function applyBranding(branding) {
     logo.classList.remove("is-loading-brand");
-    if (!branding?.logoPath) { logo.classList.remove("is-unit-logo"); return; }
+    if (!branding?.logoPath) {
+      logo.src = defaultLogo;
+      logo.alt = "IDvida";
+      logo.classList.remove("is-unit-logo");
+      return;
+    }
     const url = new URL(branding.logoPath, nativeApiOrigin || location.href);
     if (!url.pathname.startsWith("/assets/")) return;
     logo.onerror = () => { logo.onerror = null; logo.src = defaultLogo; logo.alt = "IDvida"; logo.classList.remove("is-loading-brand", "is-unit-logo"); };

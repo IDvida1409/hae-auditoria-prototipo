@@ -2437,13 +2437,14 @@ function settingsSidebarNav() {
 }
 
 function sidebar() {
+  const masterBrand = currentAccessUser?.is_master === true;
   return `
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-logo-card">
-          <img src="assets/einstein-logo-menu.png?v=einstein-menu-1" alt="" aria-hidden="true" />
+          <img src="${masterBrand ? "assets/idvida-logo.png?v=master-shell-1" : "assets/einstein-logo-menu.png?v=einstein-menu-1"}" alt="" aria-hidden="true" />
         </div>
-        <div class="brand-title"><span>Hospital Einstein</span><span>Morumbi</span></div>
+        <div class="brand-title">${masterBrand ? "<span>IDVida</span>" : "<span>Hospital Einstein</span><span>Morumbi</span>"}</div>
       </div>
       <nav class="nav-list" aria-label="Navegação principal">
         ${navItems
@@ -2508,6 +2509,7 @@ function globalSearchResults(query) {
 }
 
 function topbar() {
+  const masterBrand = currentAccessUser?.is_master === true;
   const displayName = currentAccessUser?.full_name || "Usuário";
   const initials = displayName.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "US";
   const roleLabel = currentAccessUser?.role === "admin" ? "Administrador" : "";
@@ -2520,8 +2522,8 @@ function topbar() {
         <span class="app-build-badge">Teste 1.0.7</span>
       </div>
       <div class="unit-copy">
-        <img class="hospital-mark" src="assets/einstein-logo-menu.png?v=fichario-shell-1" alt="" />
-        <span>Hospital Einstein · Unidade Morumbi</span>
+        <img class="hospital-mark" src="${masterBrand ? "assets/idvida-logo.png?v=master-shell-1" : "assets/einstein-logo-menu.png?v=fichario-shell-1"}" alt="" />
+        <span>${masterBrand ? "IDVida" : "Hospital Einstein · Unidade Morumbi"}</span>
       </div>
       <label class="top-search">
         ${icons.search}

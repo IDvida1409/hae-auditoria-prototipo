@@ -13,10 +13,13 @@ async function main() {
       let submitted;
       page.on("pageerror", error => errors.push(error.message));
       await page.route("**/api/access/me", route => route.fulfill({ status: 401, json: { error: "unauthenticated" } }));
-      await page.route("**/api/access/branding", route => route.fulfill({ json: { branding: { name: "Einstein", logoPath: "/assets/hospital-einstein-logo.png" } } }));
+      await page.route("**/api/access/branding", route => {
+        const username = String(route.request().postDataJSON()?.username || "").toLowerCase();
+        return route.fulfill({ json: { branding: username === "david.souza" ? null : { name: "Einstein", logoPath: "/assets/hospital-einstein-logo.png" } } });
+      });
       await page.route("**/api/access/login", route => {
         submitted = route.request().postDataJSON();
-        return route.fulfill({ json: { user: { must_change_password: true }, branding: { name: "Einstein", logoPath: "/assets/hospital-einstein-logo.png" } } });
+        return route.fulfill({ json: { user: { must_change_password: true }, branding: submitted.username === "david.souza" ? null : { name: "Einstein", logoPath: "/assets/hospital-einstein-logo.png" } } });
       });
       await page.goto("http://localhost:3012/login.html");
       await page.locator(".lucide").first().waitFor();
@@ -38,9 +41,9 @@ async function main() {
       assert.equal(await page.locator('[name="password"]').first().getAttribute("type"), "text");
       await page.locator('[name="username"]').fill("david.souza");
       await page.waitForTimeout(350);
-      assert.equal(await page.locator(".product-logo").getAttribute("alt"), "Einstein");
-      assert.ok((await page.locator(".product-logo").evaluate((element) => element.getBoundingClientRect().width)) >= 350);
-      await page.screenshot({ path: path.join(output, "login-hospital-" + viewport.width + ".png"), fullPage: true });
+      assert.equal(await page.locator(".product-logo").getAttribute("alt"), "IDvida");
+      assert.ok((await page.locator(".product-logo").evaluate((element) => element.getBoundingClientRect().width)) > 0);
+      await page.screenshot({ path: path.join(output, "login-master-" + viewport.width + ".png"), fullPage: true });
       await page.locator('#login-form [name="password"]').fill("Synthetic test only");
       await page.getByRole("button", { name: "Login", exact: true }).click();
       await page.locator("#change-form").waitFor({ state: "visible" });
