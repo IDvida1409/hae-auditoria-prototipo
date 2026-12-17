@@ -4,12 +4,10 @@
   const title = document.getElementById("access-title");
   const status = document.getElementById("access-status");
   const logo = document.querySelector(".product-logo");
-  const defaultLogo = "assets/idvida-boneco.png";
-  const masterUsername = "david.souza";
-  const isMasterLogin = () => String(forms.login?.elements.username?.value || "").trim().toLowerCase() === masterUsername;
+  const defaultLogo = "assets/idvida-login-logo.png";
   function applyBranding(branding) {
     logo.classList.remove("is-loading-brand");
-    if (isMasterLogin() || !branding?.logoPath) {
+    if (!branding?.logoPath) {
       logo.src = defaultLogo;
       logo.alt = "IDvida";
       logo.classList.remove("is-unit-logo");
@@ -174,7 +172,7 @@
   forms.login.elements.username.addEventListener("input", () => {
     clearTimeout(brandingTimer);
     const username = forms.login.elements.username.value.trim();
-    if (username.length < 3 || username.toLowerCase() === masterUsername) {
+    if (username.length < 3) {
       logo.src = defaultLogo;
       logo.alt = "IDvida";
       logo.classList.remove("is-loading-brand", "is-unit-logo");

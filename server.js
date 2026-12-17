@@ -25,6 +25,7 @@ const { weightedAuditScore } = require("./lib/scoring");
 const activityLog = require("./lib/activity-log");
 const { buildAndroidWeb } = require("./tools/build-android-web");
 const areaHierarchy = require("./assets/area-hierarchy.js");
+const { ensureDemoData } = require("./lib/demo-seed");
 
 const root = __dirname;
 const dataDir = path.join(root, "data");
@@ -121,6 +122,7 @@ async function getPool() {
         if (checklistImport.imported) {
           console.log(`Checklists sincronizados: ${checklistImport.areas} areas, ${checklistImport.questions} perguntas.`);
         }
+        await ensureDemoData(pool);
       }
       catch (error) { await pool.end(); throw error; }
       return pool;
