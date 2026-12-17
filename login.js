@@ -4,18 +4,18 @@
   const title = document.getElementById("access-title");
   const status = document.getElementById("access-status");
   const logo = document.querySelector(".product-logo");
-  const defaultLogo = "assets/idvida-login-logo.png";
+  const defaultLogo = "assets/hospital-einstein-logo.png";
   function applyBranding(branding) {
     logo.classList.remove("is-loading-brand");
     if (!branding?.logoPath) {
       logo.src = defaultLogo;
-      logo.alt = "IDvida";
+      logo.alt = "Hospital Einstein";
       logo.classList.remove("is-unit-logo");
       return;
     }
     const url = new URL(branding.logoPath, nativeApiOrigin || location.href);
     if (!url.pathname.startsWith("/assets/")) return;
-    logo.onerror = () => { logo.onerror = null; logo.src = defaultLogo; logo.alt = "IDvida"; logo.classList.remove("is-loading-brand", "is-unit-logo"); };
+    logo.onerror = () => { logo.onerror = null; logo.src = "assets/idvida-login-logo.png"; logo.alt = "IDVida"; logo.classList.remove("is-loading-brand", "is-unit-logo"); };
     logo.src = url.href;
     logo.alt = branding.name || "Hospital";
     logo.classList.add("is-unit-logo");
@@ -174,7 +174,7 @@
     const username = forms.login.elements.username.value.trim();
     if (username.length < 3) {
       logo.src = defaultLogo;
-      logo.alt = "IDvida";
+      logo.alt = "Hospital Einstein";
       logo.classList.remove("is-loading-brand", "is-unit-logo");
       return;
     }
@@ -184,7 +184,7 @@
         const data = await api("branding", { method: "POST", body: JSON.stringify({ username }) });
         if (forms.login.elements.username.value.trim() !== username) return;
         if (data.branding) applyBranding(data.branding);
-        else { logo.src = defaultLogo; logo.alt = "IDvida"; logo.classList.remove("is-unit-logo"); }
+        else { logo.src = defaultLogo; logo.alt = "Hospital Einstein"; logo.classList.remove("is-unit-logo"); }
       } catch { /* A marca padrão permanece quando não houver conexão. */ }
       finally { logo.classList.remove("is-loading-brand"); }
     }, 300);
